@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-183449-07F4-SponauglePrimeSquaresAndFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "713da1ac0233dc0b890c7139d85a5e2f19e0352fa3a5fd3c857879af1b9d0638",
+      "source": {
+        "revision": "f3f1adb08816465e665220bcb12831fe826cf3f4",
+        "path": "README.md",
+        "sha256": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe",
+        "authors": [
+          "Jeff Sponaugle"
+        ],
+        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five through seven, Jeff Sponaugle’s observation at term eighteen hundred and four, including the square indices and the two stated roots.",
+        "prior_credit": "Jeff Sponaugle reported these counts on December 1, 2026 in OEIS A398436, a sequence by Michal Paulovic. Sponaugle’s linked table includes 335 initial terms from Chai Wah Wu and ends at term 1781."
+      },
+      "reading": {
+        "en": {
+          "statement": "Paulovic’s rule produces at least $1804$ terms. Among the first $1804$, exactly the terms with indices $1,2,3,14,15,20,24,77,215$ are prime squares, with $a(77)=863^2$ and $a(215)=3079^2$. Exactly $3599$ distinct primes divide at least one of these $1804$ terms, and the least prime dividing none of them is $13177$.",
+          "title": "Prime squares and used primes in the first eighteen hundred and four terms of Paulovic’s sequence",
+          "value": "Check the counts, the two specified square roots and the least unused prime over the entire reported interval. The last twenty-three terms extend beyond the published table."
+        },
+        "zh": {
+          "statement": "保洛维奇的规则至少能生成 $1804$ 项。在前 $1804$ 项中，恰好下标为 $1,2,3,14,15,20,24,77,215$ 的项是素数的平方，其中 $a(77)=863^2$，$a(215)=3079^2$。这 $1804$ 项共有 $3599$ 个不同的素因子，最小的未出现素因子是 $13177$。",
+          "title": "保洛维奇数列前一千八百零四项中的素数平方与素因子",
+          "value": "核验整个统计区间内的计数、指定的两个平方根和最小的未使用素数。原报告的最后二十三项超出了公开附表的范围。"
+        }
+      }
+    }
+  }
 }
