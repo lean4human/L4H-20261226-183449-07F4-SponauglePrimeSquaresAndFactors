@@ -1,0 +1,147 @@
+{
+  "clauses": [
+    {
+      "excerpt": "composite number",
+      "id": "composite",
+      "lean_fragment": "1 < c ∧ ¬ c.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "greater than all previous terms",
+      "id": "greater",
+      "lean_fragment": "∀ j : ℕ, j < i → a j < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "product of the previous terms plus c is prime",
+      "id": "sum",
+      "lean_fragment": "(((List.range i).map a).prod + c).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest",
+      "id": "least",
+      "lean_fragment": "∀ c : ℕ, paulovicEligible a i c → a i ≤ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After 1804 terms",
+      "id": "length",
+      "lean_fragment": "paulovicPrefix a 1804",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = p^2 only for",
+      "id": "squares",
+      "lean_fragment": "(∃ p : ℕ, p.Prime ∧ a i = p ^ 2) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1, 2, 3, 14, 15, 20, 24, 77",
+      "id": "indices",
+      "lean_fragment": "i + 1 ∈ ([1, 2, 3, 14, 15, 20, 24, 77, 215] : List ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "77 (863^2) and 215 (3079^2)",
+      "id": "roots",
+      "lean_fragment": "a 76 = 863 ^ 2 ∧ a 214 = 3079 ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "primes have been used",
+      "id": "used",
+      "lean_fragment": "p.Prime ∧ ∃ j : ℕ, j < 1804 ∧ p ∣ a j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3599 primes have been used",
+      "id": "count",
+      "lean_fragment": "ps.Nodup ∧ ps.length = 3599",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "primes have been used",
+      "id": "exact",
+      "lean_fragment": "p ∈ ps ↔ sponaugleUsed a p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest unused one is 13177",
+      "id": "missing",
+      "lean_fragment": "Nat.Prime 13177 ∧ ¬ sponaugleUsed a 13177",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest unused one",
+      "id": "smaller",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p < 13177 → sponaugleUsed a p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f3f1adb08816465e665220bcb12831fe826cf3f4",
+  "reading": {
+    "en": {
+      "contribution": "Check the counts, the two specified square roots and the least unused prime over the entire reported interval. The last twenty-three terms extend beyond the published table.",
+      "credit": "Jeff Sponaugle reported these counts on December 1, 2026 in OEIS A398436, a sequence by Michal Paulovic. Sponaugle’s linked table includes 335 initial terms from Chai Wah Wu and ends at term 1781.",
+      "motivation": "The first three entries are squares. By the time 1804 terms have been selected, how many squares and how many distinct prime factors have appeared?",
+      "statement": "Paulovic’s rule produces at least $1804$ terms. Among the first $1804$, exactly the terms with indices $1,2,3,14,15,20,24,77,215$ are prime squares, with $a(77)=863^2$ and $a(215)=3079^2$. Exactly $3599$ distinct primes divide at least one of these $1804$ terms, and the least prime dividing none of them is $13177$.",
+      "title": "Prime squares and used primes in the first eighteen hundred and four terms of Paulovic’s sequence"
+    },
+    "zh": {
+      "contribution": "核验整个统计区间内的计数、指定的两个平方根和最小的未使用素数。原报告的最后二十三项超出了公开附表的范围。",
+      "credit": "Jeff Sponaugle 于 2026 年 12 月 1 日在 Michal Paulovic 的 OEIS A398436 中报告了这些统计值。Sponaugle 的附表到第 1781 项为止，其中前 335 项由 Chai Wah Wu 提供。",
+      "motivation": "头三项都是平方数。选到第 1804 项时，一共出现了多少个素数的平方和多少个不同的素因子？",
+      "statement": "保洛维奇的规则至少能生成 $1804$ 项。在前 $1804$ 项中，恰好下标为 $1,2,3,14,15,20,24,77,215$ 的项是素数的平方，其中 $a(77)=863^2$，$a(215)=3079^2$。这 $1804$ 项共有 $3599$ 个不同的素因子，最小的未出现素因子是 $13177$。",
+      "title": "保洛维奇数列前一千八百零四项中的素数平方与素因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-183449-07F4-SponauglePrimeSquaresAndFactors",
+  "review_scope": {
+    "boundary_cases": "The interval includes positions one through 1804. The square list is read within this reported range, as in revisions 45, 46 and 49. There is no assertion about later squares.",
+    "correspondence": {
+      "conclusion": "A prefix of length 1804 exists, with exactly the stated prime square positions and roots, 3599 distinct prime divisors and first omitted prime 13177.",
+      "correspondence": "Increasing the zero based index by one recovers the listed positions. The square test works in both directions. The duplicate free list contains precisely the primes dividing at least one of the terms. Every smaller prime occurs.",
+      "definitions": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+      "hypotheses": "At step $n\\ge1$, write $P=\\prod_{1\\le j<n}a(j)$ with empty product $1$. Among composite integers $c>1$ that exceed every earlier term and make $P+c$ prime, choose the least as $a(n)$. Stop if no choice exists. A semiprime is a product of two primes, which may be equal.",
+      "reviewer": "site-review-8hrUYWde3eJanKQU6X52Zg1I-zrtmzZCmZj6OL-EjhE",
+      "scope": "The interval includes positions one through 1804. The square list is read within this reported range, as in revisions 45, 46 and 49. There is no assertion about later squares.",
+      "source_statement": "Paulovic’s rule produces at least $1804$ terms. Among the first $1804$, exactly the terms with indices $1,2,3,14,15,20,24,77,215$ are prime squares, with $a(77)=863^2$ and $a(215)=3079^2$. Exactly $3599$ distinct primes divide at least one of these $1804$ terms, and the least prime dividing none of them is $13177$."
+    },
+    "dependencies": "Natural numbers, order, finite lists, products, divisibility, addition and primality.",
+    "domains": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+    "nonvacuity": "The statement asks for an actual prefix satisfying all choices. A stalled process before position 1804 would falsify it. The finite table covers only the first 1781 entries.",
+    "preparer": "site-publication-f3f1adb08816465e665220bcb12831fe826cf3f4",
+    "reviewer": "site-review-8hrUYWde3eJanKQU6X52Zg1I-zrtmzZCmZj6OL-EjhE",
+    "source_sha256": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe",
+    "target_digest": "713da1ac0233dc0b890c7139d85a5e2f19e0352fa3a5fd3c857879af1b9d0638"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeff Sponaugle"
+    ],
+    "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five through seven, Jeff Sponaugle’s observation at term eighteen hundred and four, including the square indices and the two stated roots.",
+    "path": "README.md",
+    "prior_credit": "Jeff Sponaugle reported these counts on December 1, 2026 in OEIS A398436, a sequence by Michal Paulovic. Sponaugle’s linked table includes 335 initial terms from Chai Wah Wu and ends at term 1781.",
+    "revision": "f3f1adb08816465e665220bcb12831fe826cf3f4",
+    "sha256": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe"
+  },
+  "source_digest": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe",
+  "sources": {
+    "README.md": {
+      "sha256": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef paulovicEligible (a : ℕ → ℕ) (i c : ℕ) : Prop :=\n  1 < c ∧ ¬ c.Prime ∧ (∀ j : ℕ, j < i → a j < c) ∧\n    (((List.range i).map a).prod + c).Prime\n\ndef paulovicPrefix (a : ℕ → ℕ) (length : ℕ) : Prop :=\n  ∀ i : ℕ, i < length →\n    paulovicEligible a i (a i) ∧\n    ∀ c : ℕ, paulovicEligible a i c → a i ≤ c\n\ndef sponaugleUsed (a : ℕ → ℕ) (p : ℕ) : Prop :=\n  p.Prime ∧ ∃ j : ℕ, j < 1804 ∧ p ∣ a j\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, paulovicPrefix a 1804 ∧\n    (∀ i : ℕ, i < 1804 →\n      ((∃ p : ℕ, p.Prime ∧ a i = p ^ 2) ↔\n       i + 1 ∈ ([1, 2, 3, 14, 15, 20, 24, 77, 215] : List ℕ))) ∧\n    a 76 = 863 ^ 2 ∧ a 214 = 3079 ^ 2 ∧\n    (∃ ps : List ℕ, ps.Nodup ∧ ps.length = 3599 ∧\n      ∀ p : ℕ, p ∈ ps ↔ sponaugleUsed a p) ∧\n    Nat.Prime 13177 ∧ ¬ sponaugleUsed a 13177 ∧\n    ∀ p : ℕ, p.Prime → p < 13177 → sponaugleUsed a p\n",
+    "state": "preparing",
+    "target_digest": "713da1ac0233dc0b890c7139d85a5e2f19e0352fa3a5fd3c857879af1b9d0638"
+  },
+  "target_id": "proposition"
+}
