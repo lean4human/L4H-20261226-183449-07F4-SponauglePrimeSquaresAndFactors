@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "713da1ac0233dc0b890c7139d85a5e2f19e0352fa3a5fd3c857879af1b9d0638",
-      "source": {
-        "revision": "f3f1adb08816465e665220bcb12831fe826cf3f4",
-        "path": "README.md",
-        "sha256": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe",
-        "authors": [
-          "Jeff Sponaugle"
-        ],
-        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five through seven, Jeff Sponaugle’s observation at term eighteen hundred and four, including the square indices and the two stated roots.",
-        "prior_credit": "Jeff Sponaugle reported these counts on December 1, 2026 in OEIS A398436, a sequence by Michal Paulovic. Sponaugle’s linked table includes 335 initial terms from Chai Wah Wu and ends at term 1781."
-      },
       "reading": {
         "en": {
           "statement": "Paulovic’s rule produces at least $1804$ terms. Among the first $1804$, exactly the terms with indices $1,2,3,14,15,20,24,77,215$ are prime squares, with $a(77)=863^2$ and $a(215)=3079^2$. Exactly $3599$ distinct primes divide at least one of these $1804$ terms, and the least prime dividing none of them is $13177$.",
@@ -35,7 +23,43 @@
           "title": "保洛维奇数列前一千八百零四项中的素数平方与素因子",
           "value": "核验整个统计区间内的计数、指定的两个平方根和最小的未使用素数。原报告的最后二十三项超出了公开附表的范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The interval includes positions one through 1804. The square list is read within this reported range, as in revisions 45, 46 and 49. There is no assertion about later squares.",
+        "correspondence": {
+          "conclusion": "A prefix of length 1804 exists, with exactly the stated prime square positions and roots, 3599 distinct prime divisors and first omitted prime 13177.",
+          "correspondence": "Increasing the zero based index by one recovers the listed positions. The square test works in both directions. The duplicate free list contains precisely the primes dividing at least one of the terms. Every smaller prime occurs.",
+          "definitions": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+          "hypotheses": "At step $n\\ge1$, write $P=\\prod_{1\\le j<n}a(j)$ with empty product $1$. Among composite integers $c>1$ that exceed every earlier term and make $P+c$ prime, choose the least as $a(n)$. Stop if no choice exists. A semiprime is a product of two primes, which may be equal.",
+          "reviewer": "site-review-8hrUYWde3eJanKQU6X52Zg1I-zrtmzZCmZj6OL-EjhE",
+          "scope": "The interval includes positions one through 1804. The square list is read within this reported range, as in revisions 45, 46 and 49. There is no assertion about later squares.",
+          "source_statement": "Paulovic’s rule produces at least $1804$ terms. Among the first $1804$, exactly the terms with indices $1,2,3,14,15,20,24,77,215$ are prime squares, with $a(77)=863^2$ and $a(215)=3079^2$. Exactly $3599$ distinct primes divide at least one of these $1804$ terms, and the least prime dividing none of them is $13177$."
+        },
+        "dependencies": "Natural numbers, order, finite lists, products, divisibility, addition and primality.",
+        "domains": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+        "evidence": {
+          "audit_sha256": "c1203dd873b2620fc1cd9b7d03b312475638055aa1f9a6da28fc3e73aa62c48f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f459dc9c379e0eb7a98fa1cceb22964ef731e4471c330cc7cc79f2fe6ce1321"
+        },
+        "nonvacuity": "The statement asks for an actual prefix satisfying all choices. A stalled process before position 1804 would falsify it. The finite table covers only the first 1781 entries.",
+        "preparer": "site-publication-f3f1adb08816465e665220bcb12831fe826cf3f4",
+        "reviewer": "site-review-8hrUYWde3eJanKQU6X52Zg1I-zrtmzZCmZj6OL-EjhE",
+        "source_sha256": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe",
+        "target_digest": "713da1ac0233dc0b890c7139d85a5e2f19e0352fa3a5fd3c857879af1b9d0638"
+      },
+      "source": {
+        "authors": [
+          "Jeff Sponaugle"
+        ],
+        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five through seven, Jeff Sponaugle’s observation at term eighteen hundred and four, including the square indices and the two stated roots.",
+        "path": "README.md",
+        "prior_credit": "Jeff Sponaugle reported these counts on December 1, 2026 in OEIS A398436, a sequence by Michal Paulovic. Sponaugle’s linked table includes 335 initial terms from Chai Wah Wu and ends at term 1781.",
+        "revision": "f3f1adb08816465e665220bcb12831fe826cf3f4",
+        "sha256": "61a56e66e770fabaa03539a3b6ac316c89e4ac328c2fafcae9ebe61753a3dfbe"
+      },
+      "state": "ready",
+      "target_digest": "713da1ac0233dc0b890c7139d85a5e2f19e0352fa3a5fd3c857879af1b9d0638"
     }
   }
 }
